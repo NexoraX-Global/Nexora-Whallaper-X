@@ -1,0 +1,1107 @@
+/* ==========================================================================
+   AETHER-4K // ULTRA-PREMIUM LIVE WALLPAPER STUDIO & GALLERY EXPORT ENGINE
+   100% Mobile-First • Zero-Clipping • Luxury Obsidian & 24K Gold Glass UI
+   ========================================================================== */
+
+:root {
+  --bg-obsidian: #05060a;
+  --bg-surface: #0b0d15;
+  --bg-card: rgba(15, 18, 29, 0.82);
+  --bg-glass: rgba(18, 22, 36, 0.78);
+  --bg-glass-heavy: rgba(9, 11, 18, 0.92);
+
+  --gold-primary: #f5c451;
+  --gold-bright: #ffe18d;
+  --gold-deep: #b88318;
+  --cyan-neon: #00f0ff;
+  --violet-neon: #8c52ff;
+  --emerald-neon: #00e676;
+  --crimson-neon: #ff3366;
+
+  --text-primary: #f8f9fc;
+  --text-secondary: #a5aec4;
+  --text-muted: #6c758f;
+
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-gold: rgba(245, 196, 81, 0.35);
+  --border-cyan: rgba(0, 240, 255, 0.35);
+
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 26px;
+  --radius-pill: 999px;
+
+  --shadow-card: 0 18px 40px -12px rgba(0, 0, 0, 0.85),
+                 0 0 1px 1px rgba(255, 255, 255, 0.05);
+  --shadow-gold-glow: 0 8px 25px -4px rgba(245, 196, 81, 0.42);
+  --shadow-cyan-glow: 0 8px 25px -4px rgba(0, 240, 255, 0.35);
+
+  --safe-pad: 16px;
+}
+
+/* ==========================================================================
+   1. STRICT RESET & ZERO SCREEN-CUTTING MOBILE FOUNDATION
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  background-color: var(--bg-obsidian);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  width: 100%;
+  max-width: 100vw;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  background-color: var(--bg-obsidian);
+  position: relative;
+  padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px));
+}
+
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  outline: none;
+}
+
+button {
+  cursor: pointer;
+  user-select: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   2. AMBIENT STUDIO BACKGROUND GLOW
+   ========================================================================== */
+.ambient-bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.ambient-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(95px);
+  opacity: 0.22;
+}
+
+.orb-1 {
+  width: 320px;
+  height: 320px;
+  top: -80px;
+  left: -80px;
+  background: radial-gradient(circle, var(--gold-primary), transparent 70%);
+}
+
+.orb-2 {
+  width: 360px;
+  height: 360px;
+  bottom: 10%;
+  right: -100px;
+  background: radial-gradient(circle, var(--violet-neon), var(--cyan-neon), transparent 70%);
+}
+
+/* ==========================================================================
+   3. STICKY TOP STUDIO HEADER & GLOBAL CONTROLS
+   ========================================================================== */
+.studio-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  width: 100%;
+  max-width: 100vw;
+  background: rgba(6, 7, 12, 0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: calc(10px + env(safe-area-inset-top, 0px)) var(--safe-pad) 10px;
+}
+
+.header-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  max-width: 1440px;
+  margin: 0 auto 10px;
+}
+
+.brand-identity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.brand-logo {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(245, 196, 81, 0.2), rgba(0, 240, 255, 0.12));
+  border: 1px solid var(--border-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 0 15px rgba(245, 196, 81, 0.25);
+}
+
+.logo-core {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--gold-bright);
+  box-shadow: 0 0 10px var(--gold-primary);
+}
+
+.logo-ring {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1.5px dashed var(--cyan-neon);
+  animation: spinLogo 8s linear infinite;
+}
+
+@keyframes spinLogo {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.brand-text {
+  min-width: 0;
+}
+
+.brand-kicker {
+  font-size: 0.63rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.brand-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.engine-telemetry {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(0, 230, 118, 0.1);
+  border: 1px solid rgba(0, 230, 118, 0.3);
+  flex-shrink: 0;
+}
+
+.telemetry-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--emerald-neon);
+  box-shadow: 0 0 8px var(--emerald-neon);
+  animation: pulseDot 1.6s ease-in-out infinite;
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.85); }
+}
+
+.telemetry-fps {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--emerald-neon);
+  font-variant-numeric: tabular-nums;
+}
+
+/* GLOBAL STUDIO CONTROLS BAR */
+.studio-controls-bar {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  max-width: 1440px;
+  margin: 0 auto 10px;
+  background: rgba(15, 19, 32, 0.75);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+}
+
+.control-group {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
+
+.control-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.control-label strong {
+  color: var(--gold-bright);
+  font-weight: 800;
+}
+
+.control-icon {
+  width: 14px;
+  height: 14px;
+  color: var(--gold-primary);
+  flex-shrink: 0;
+}
+
+.studio-select {
+  width: 100%;
+  max-width: 195px;
+  padding: 5px 10px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  background: rgba(6, 8, 15, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.studio-select:focus {
+  border-color: var(--gold-primary);
+}
+
+.studio-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  max-width: 170px;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--gold-deep), var(--gold-primary), var(--cyan-neon));
+  outline: none;
+}
+
+.studio-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--text-primary);
+  border: 2px solid var(--gold-primary);
+  box-shadow: 0 0 10px rgba(245, 196, 81, 0.8);
+  cursor: pointer;
+}
+
+.studio-range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--text-primary);
+  border: 2px solid var(--gold-primary);
+  box-shadow: 0 0 10px rgba(245, 196, 81, 0.8);
+  cursor: pointer;
+}
+
+/* CATEGORY FILTER BAR */
+.category-filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 1440px;
+  margin: 0 auto;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding-bottom: 2px;
+}
+
+.category-filter-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.filter-chip {
+  flex-shrink: 0;
+  padding: 6px 13px;
+  border-radius: var(--radius-pill);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  transition: all 0.2s ease;
+}
+
+.filter-chip:hover {
+  color: var(--text-primary);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.filter-chip.active {
+  color: #06070b;
+  background: linear-gradient(135deg, var(--gold-bright), var(--gold-primary));
+  border-color: var(--gold-bright);
+  box-shadow: 0 4px 14px rgba(245, 196, 81, 0.35);
+}
+
+/* ==========================================================================
+   4. MAIN STUDIO CONTAINER & INFO BANNER
+   ========================================================================== */
+.studio-main {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 14px var(--safe-pad) 24px;
+}
+
+.studio-info-banner {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, rgba(245, 196, 81, 0.1), rgba(0, 240, 255, 0.06));
+  border: 1px solid var(--border-gold);
+}
+
+.banner-badge {
+  align-self: flex-start;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #06070b;
+  background: var(--gold-primary);
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.banner-text {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.banner-text strong {
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   5. 25 LIVE WALLPAPER STUDIO GRID & LUXURY CARDS (ZERO CLIPPING)
+   ========================================================================== */
+.wallpaper-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  width: 100%;
+}
+
+.wallpaper-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.wallpaper-card:hover {
+  border-color: var(--border-gold);
+}
+
+/* LIVE CANVAS PREVIEW STAGE */
+.card-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 15.5;
+  max-height: 460px;
+  background: #030408;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.preview-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+.stage-top-badges {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.badge-index {
+  padding: 4px 9px;
+  border-radius: 8px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--gold-bright);
+  background: rgba(6, 7, 12, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--border-gold);
+}
+
+.badge-fps {
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--cyan-neon);
+  background: rgba(6, 7, 12, 0.75);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(0, 240, 255, 0.28);
+}
+
+.stage-expand-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(6, 7, 12, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  transition: all 0.2s ease;
+}
+
+.stage-expand-btn svg {
+  width: 17px;
+  height: 17px;
+}
+
+.stage-expand-btn:hover,
+.stage-expand-btn:active {
+  background: var(--gold-primary);
+  color: #05060a;
+  border-color: var(--gold-bright);
+}
+
+/* LUXURY CONTROL DECK BELOW PREVIEW (NEVER OVERLAPPING) */
+.card-deck {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  background: linear-gradient(180deg, rgba(16, 20, 33, 0.95), rgba(9, 11, 19, 0.98));
+  width: 100%;
+  min-width: 0;
+}
+
+.deck-meta-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.deck-number {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--gold-primary);
+  background: rgba(245, 196, 81, 0.12);
+  border: 1px solid rgba(245, 196, 81, 0.3);
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+
+.deck-category {
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cyan-neon);
+  background: rgba(0, 240, 255, 0.08);
+  border: 1px solid rgba(0, 240, 255, 0.22);
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.deck-res-tag {
+  margin-left: auto;
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.05);
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+
+.deck-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.28;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.deck-desc {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+/* CARD ACTION BUTTONS (ZERO MOBILE OVERFLOW) */
+.deck-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 4px;
+  width: 100%;
+}
+
+.btn-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 42px;
+  padding: 9px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  transition: all 0.2s ease;
+  width: 100%;
+  min-width: 0;
+}
+
+.btn-action span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Primary Glowing Video Download Button spans full width on mobile deck */
+.deck-actions .btn-video {
+  grid-column: 1 / -1;
+  order: -1;
+}
+
+.btn-video {
+  color: #06070b;
+  background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold-primary) 55%, #e59f24 100%);
+  border: 1px solid var(--gold-bright);
+  box-shadow: var(--shadow-gold-glow);
+}
+
+.btn-video:hover,
+.btn-video:active {
+  transform: translateY(-1px);
+  filter: brightness(1.07);
+}
+
+.btn-preview {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.btn-preview:hover,
+.btn-preview:active {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: var(--text-primary);
+}
+
+.btn-png {
+  color: var(--cyan-neon);
+  background: rgba(0, 240, 255, 0.08);
+  border: 1px solid var(--border-cyan);
+}
+
+.btn-png:hover,
+.btn-png:active {
+  background: rgba(0, 240, 255, 0.16);
+  box-shadow: var(--shadow-cyan-glow);
+}
+
+/* ==========================================================================
+   6. STUDIO FOOTER
+   ========================================================================== */
+.studio-footer {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1440px;
+  margin: 12px auto 0;
+  padding: 20px var(--safe-pad);
+  border-top: 1px solid var(--border-subtle);
+  text-align: center;
+}
+
+.footer-brand {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--gold-primary);
+  margin-bottom: 4px;
+}
+
+.footer-sub {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   7. FULLSCREEN EDGE-TO-EDGE LIVE PREVIEW MODAL (100VW x 100DVH)
+   ========================================================================== */
+.fullscreen-modal {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 2000;
+  background: #000;
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.fullscreen-modal.active {
+  display: flex;
+}
+
+.fullscreen-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 1;
+}
+
+/* LOCK SCREEN / HOME SCREEN CLOCK & ICONS OVERLAY */
+.phone-mockup-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: calc(76px + env(safe-area-inset-top, 0px)) 24px calc(155px + env(safe-area-inset-bottom, 0px));
+}
+
+.mockup-lock-clock {
+  text-align: center;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.75);
+}
+
+.mockup-time {
+  font-size: 4.2rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.94);
+}
+
+.mockup-date {
+  margin-top: 6px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.mockup-home-dock {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 14px 20px;
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.mockup-app-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.1));
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* FULLSCREEN TOP BAR */
+.fs-top-bar {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: calc(14px + env(safe-area-inset-top, 0px)) var(--safe-pad) 12px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.72), transparent);
+}
+
+.fs-title-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 13px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-glass-heavy);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-gold);
+  min-width: 0;
+}
+
+.fs-num {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--gold-primary);
+  flex-shrink: 0;
+}
+
+.fs-name {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fs-icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--bg-glass-heavy);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.fs-icon-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* FULLSCREEN BOTTOM CONTROL DECK */
+.fs-bottom-deck {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 540px;
+  margin: 0 auto;
+  padding: 14px var(--safe-pad) calc(18px + env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(0deg, rgba(4, 5, 10, 0.92) 40%, transparent);
+}
+
+.fs-nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.fs-pill-btn {
+  padding: 8px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  background: var(--bg-glass-heavy);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  white-space: nowrap;
+}
+
+.fs-pill-btn.active {
+  border-color: var(--gold-primary);
+  color: var(--gold-bright);
+}
+
+.fs-export-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+/* ==========================================================================
+   8. LIVE RECORDING & DIRECT-TO-GALLERY PROGRESS MODAL
+   ========================================================================== */
+.export-progress-modal {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 3000;
+  background: rgba(4, 5, 10, 0.86);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--safe-pad);
+}
+
+.export-card {
+  width: 100%;
+  max-width: 360px;
+  padding: 24px 20px;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(160deg, rgba(18, 22, 38, 0.98), rgba(8, 10, 18, 0.99));
+  border: 1px solid var(--border-gold);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), var(--shadow-gold-glow);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.progress-ring-wrap {
+  position: relative;
+  width: 110px;
+  height: 110px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.progress-ring {
+  transform: rotate(-90deg);
+}
+
+.progress-ring-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.08);
+  stroke-width: 8;
+}
+
+.progress-ring-fill {
+  fill: none;
+  stroke: var(--gold-primary);
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-dasharray: 289.026;
+  stroke-dashoffset: 289.026;
+  transition: stroke-dashoffset 0.12s linear;
+  filter: drop-shadow(0 0 8px rgba(245, 196, 81, 0.7));
+}
+
+.export-percent {
+  position: absolute;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--gold-bright);
+  font-variant-numeric: tabular-nums;
+}
+
+.export-badge {
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--cyan-neon);
+  background: rgba(0, 240, 255, 0.1);
+  border: 1px solid var(--border-cyan);
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+}
+
+.export-title {
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.export-subtitle {
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.export-cancel-btn {
+  margin-top: 4px;
+  padding: 8px 20px;
+  border-radius: var(--radius-pill);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--crimson-neon);
+  background: rgba(255, 51, 102, 0.1);
+  border: 1px solid rgba(255, 51, 102, 0.35);
+}
+
+/* ==========================================================================
+   9. GALLERY SAVED NOTIFICATION TOAST & OFFSCREEN CANVAS
+   ========================================================================== */
+.gallery-toast {
+  position: fixed;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3500;
+  width: calc(100vw - 32px);
+  max-width: 400px;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  background: rgba(10, 14, 24, 0.96);
+  border: 1px solid var(--emerald-neon);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.85), 0 0 20px rgba(0, 230, 118, 0.25);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.toast-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--emerald-neon);
+  box-shadow: 0 0 10px var(--emerald-neon);
+  flex-shrink: 0;
+}
+
+.offscreen-export-canvas {
+  position: fixed;
+  top: -9999px;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ==========================================================================
+   10. RESPONSIVE BREAKPOINTS (TABLET, DESKTOP & ULTRA-WIDE)
+   ========================================================================== */
+@media (min-width: 600px) {
+  .studio-controls-bar {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+
+  .control-group {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+
+  .studio-select,
+  .studio-range {
+    max-width: 100%;
+  }
+
+  .wallpaper-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (min-width: 980px) {
+  .wallpaper-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .brand-title {
+    font-size: 1.25rem;
+  }
+}
+
+@media (min-width: 1320px) {
+  .wallpaper-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

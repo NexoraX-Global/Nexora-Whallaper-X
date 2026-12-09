@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#06070b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>AETHER-4K // 25 Ultra-Premium Live Wallpaper Studio & Gallery Export Engine</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- AMBIENT STUDIO BACKGROUND GLOW -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+  </div>
+
+  <!-- STICKY TOP STUDIO HEADER -->
+  <header class="studio-header">
+    <div class="header-top-row">
+      <div class="brand-identity">
+        <div class="brand-logo" aria-hidden="true">
+          <span class="logo-core"></span>
+          <span class="logo-ring"></span>
+        </div>
+        <div class="brand-text">
+          <div class="brand-kicker">AETHER-4K // PROCEDURAL ENGINE v4.0</div>
+          <h1 class="brand-title">25 Live Wallpaper Studio</h1>
+        </div>
+      </div>
+      <div class="engine-telemetry">
+        <span class="telemetry-dot"></span>
+        <span id="fps-counter" class="telemetry-fps">60 FPS</span>
+      </div>
+    </div>
+
+    <!-- GLOBAL LIVE STUDIO CONTROLS BAR -->
+    <section class="studio-controls-bar" aria-label="Global Studio Controls">
+      <div class="control-group">
+        <label for="aspect-select" class="control-label">
+          <svg class="control-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="6" y="2" width="12" height="20" rx="2" />
+            <line x1="12" y1="18" x2="12.01" y2="18" />
+          </svg>
+          <span>Export Ratio (Zero-Crop)</span>
+        </label>
+        <select id="aspect-select" class="studio-select">
+          <option value="1080x2400" selected>20:9 Full Screen (1080×2400)</option>
+          <option value="1080x1920">16:9 Standard HD (1080×1920)</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label for="speed-range" class="control-label">
+          <svg class="control-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+          </svg>
+          <span>Motion Speed: <strong id="speed-value">1.0x</strong></span>
+        </label>
+        <input
+          type="range"
+          id="speed-range"
+          class="studio-range"
+          min="0.5"
+          max="2.5"
+          step="0.1"
+          value="1.0"
+        />
+      </div>
+
+      <div class="control-group">
+        <label for="quality-select" class="control-label">
+          <svg class="control-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+            <path d="M2 12h20" />
+          </svg>
+          <span>Particle &amp; Bloom Tier</span>
+        </label>
+        <select id="quality-select" class="studio-select">
+          <option value="1.0">Standard 60FPS</option>
+          <option value="1.35" selected>Ultra 4K HDR Bloom</option>
+          <option value="1.7">Extreme Cinema Max</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- CATEGORY FILTER BAR -->
+    <nav class="category-filter-bar" aria-label="Wallpaper Categories">
+      <button type="button" class="filter-chip active" data-filter="all">All 25 Engines</button>
+      <button type="button" class="filter-chip" data-filter="cosmic">Cosmic &amp; Space</button>
+      <button type="button" class="filter-chip" data-filter="luxury">24K Gold &amp; Luxury</button>
+      <button type="button" class="filter-chip" data-filter="cyber">Cyberpunk &amp; Neon</button>
+      <button type="button" class="filter-chip" data-filter="nature">Biolume &amp; Nature</button>
+      <button type="button" class="filter-chip" data-filter="sacred">Sacred &amp; Quantum</button>
+    </nav>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="studio-main">
+    <!-- ZERO-CROP DIRECT GALLERY INFO BANNER -->
+    <section class="studio-info-banner" aria-label="Direct Gallery Download Instructions">
+      <div class="banner-badge">100% ZERO-CROP NATIVE EXPORT</div>
+      <p class="banner-text">
+        Tap any card to interact with touch physics. Use <strong>Save Live Video (60FPS)</strong> or <strong>Save 4K PNG</strong> below any wallpaper to export an edge-to-edge, button-free master file directly to your phone's Gallery.
+      </p>
+    </section>
+
+    <!-- 25 LIVE WALLPAPER STUDIO GRID -->
+    <section id="wallpaper-grid" class="wallpaper-grid" aria-label="25 Live Wallpapers Gallery">
+
+      <!-- CARD #01 -->
+      <article class="wallpaper-card" data-id="1" data-category="cosmic" data-title="Gargantua Interstellar Black Hole">
+        <div class="card-stage">
+          <canvas class="preview-canvas" id="canvas-1" data-engine="1"></canvas>
+          <div class="stage-top-badges">
+            <span class="badge-index">#01</span>
+            <span class="badge-fps">60 FPS LIVE</span>
+          </div>
+          <button type="button" class="stage-expand-btn" data-action="preview" data-id="1" aria-label="Fullscreen Preview Gargantua Interstellar Black Hole">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 3 21 3 21 9" />
+              <polyline points="9 21 3 21 3 15" />
+              <line x1="21" y1="3" x2="14" y2="10" />
+              <line x1="3" y1="21" x2="10" y2="14" />
+            </svg>
+          </button>
+        </div>
+        <div class="card-deck">
+          <div class="deck-meta-row">
+            <span class="deck-number">#01</span>
+            <span class="deck-category">COSMIC &amp; SPACE</span>
+            <span class="deck-res-tag">1080×2400 4K</span>
+          </div>
+          <h2 class="deck-title">Gargantua Interstellar Black Hole</h2>
+          <p class="deck-desc">Relativistic glowing gold accretion disk with gravitational lensing light bending and swirling starlight particles.</p>
+          <div class="deck-actions">
+            <button type="button" class="btn-action btn-preview" data-action="preview" data-id="1">
+              <span>Full Preview</span>
+            </button>
+            <button type="button" class="btn-action btn-video" data-action="record-video" data-id="1">
+              <span>Save Live Video (Gallery)</span>
+            </button>
+            <button type="button" class="btn-action btn-png" data-action="save-png" data-id="1">
+              <span>Save 4K PNG (Gallery)</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD #02 -->
+      <article class="wallpaper-card" data-id="2" data-category="luxury" data-title="24K Molten Liquid Gold Silk">
+        <div class="card-stage">
+          <canvas class="preview-canvas" id="canvas-2" data-engine="2"></canvas>
+          <div class="stage-top-badges">
+            <span class="badge-index">#02</span>
+            <span class="badge-fps">60 FPS LIVE</span>
+          </div>
+          <button type="button" class="stage-expand-btn" data-action="preview" data-id="2" aria-label="Fullscreen Preview 24K Molten Liquid Gold Silk">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 3 21 3 21 9" />
+              <polyline points="9 21 3 21 3 15" />
+              <line x1="21" y1="3" x2="14" y2="10" />
+              <line x1="3" y1="21" x2="10" y2="14" />
+            </svg>
+          </button>
+        </div>
+        <div class="card-deck">
+          <div class="deck-meta-row">
+            <span class="deck-number">#02</span>
+            <span class="deck-category">24K GOLD &amp; LUXURY</span>
+            <span class="deck-res-tag">1080×2400 4K</span>
+          </div>
+          <h2 class="deck-title">24K Molten Liquid Gold Silk</h2>
+          <p class="deck-desc">Hyper-luxurious flowing metallic gold waves over deep obsidian velvet with dynamic specular highlights.</p>
+          <div class="deck-actions">
+            <button type="button" class="btn-action btn-preview" data-action="preview" data-id="2">
+              <span>Full Preview</span>
+            </button>
+            <button type="button" class="btn-action btn-video" data-action="record-video" data-id="2">
+              <span>Save Live Video (Gallery)</span>
+            </button>
+            <button type="button" class="btn-action btn-png" data-action="save-png" data-id="2">
+              <span>Save 4K PNG (Gallery)</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD #03 -->
+      <article class="wallpaper-card" data-id="3" data-category="cyber" data-title="Cyberpunk 2099 Neon Rain Matrix">
+        <div class="card-stage">
+          <canvas class="preview-canvas" id="canvas-3" data-engine="3"></canvas>
+          <div class="stage-top-badges">
+            <span class="badge-index">#03</span>
+            <span class="badge-fps">60 FPS LIVE</span>
+          </div>
+          <button type="button" class="stage-expand-btn" data-action="preview" data-id="3" aria-label="Fullscreen Preview Cyberpunk 2099 Neon Rain Matrix">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 3 21 3 21 9" />
+              <polyline points="9 21 3 21 3 15" />
+              <line x1="21" y1="3" x2="14" y2="10" />
+              <line x1="3" y1="21" x2="10" y2="14" />
+            </svg>
+          </button>
+        </div>
+        <div class="card-deck">
+          <div class="deck-meta-row">
+            <span class="deck-number">#03</span>
+            <span class="deck-category">CYBERPUNK &amp; NEON</span>
+            <span class="deck-res-tag">1080×2400 4K</span>
+          </div>
+          <h2 class="deck-title">Cyberpunk 2099 Neon Rain Matrix</h2>
+          <p class="deck-desc">Glowing magenta and cyan neon bokeh reflections with realistic rain streaks and water droplets running down glass.</p>
+          <div class="deck-actions">
+            <button type="button" class="btn-action btn-preview" data-action="preview" data-id="3">
+              <span>Full Preview</span>
+            </button>
+            <button type="button" class="btn-action btn-video" data-action="record-video" data-id="3">
+              <span>Save Live Video (Gallery)</span>
+            </button>
+            <button type="button" class="btn-action btn-png" data-action="save-png" data-id="3">
+              <span>Save 4K PNG (Gallery)</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD #04 -->
+      <article class="wallpaper-card" data-id="4" data-category="cosmic" data-title="Cosmic Supernova Nebula Vortex">
+        <div class="card-stage">
+          <canvas class="preview-canvas" id="canvas-4" data-engine="4"></canvas>
+          <div class="stage-top-badges">
+            <span class="badge-index">#04</span>
+            <span class="badge-fps">60 FPS LIVE</span>
+          </div>
+          <button type="button" class="stage-expand-btn" data-action="preview" data-id="4" aria-label="Fullscreen Preview Cosmic Supernova Nebula Vortex">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 3 21 3 21 9" />
+              <polyline points="9 21 3 21 3 15" />
+              <line x1="21" y1="3" x2="14" y2="10" />
+              <line x1="3" y1="21" x2="10" y2="14" />
+            </svg>
+          </button>
+        </div>
+        <div class="card-deck">
+          <div class="deck-meta-row">
+            <span class="deck-number">#04</span>
+            <span class="deck-category">COSMIC &amp; SPACE</span>
+            <span class="deck-res-tag">1080×2400 4K</span>
+          </div>
+          <h2 class="deck-title">Cosmic Supernova Nebula Vortex</h2>
+          <p class="deck-desc">3D multi-layered purple, gold, and cyan star dust spiralling into a blinding newborn pulsar core.</p>
+          <div class="deck-actions">
+            <button type="button" class="btn-action btn-preview" data-action="preview" data-id="4">
+              <span>Full Preview</span>
+            </button>
+            <button type="button" class="btn-action btn-video" data-action="record-video" data-id="4">
+              <span>Save Live Video (Gallery)</span>
+            </button>
+            <button type="button" class="btn-action btn-png" data-action="save-png" data-id="4">
+              <span>Save 4K PNG (Gallery)</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD #05 -->
+      <article class="wallpaper-card" data-id="5" data-category="nature" data-title="Interactive Aurora Borealis Sky">
+        <div class="card-stage">
+          <canvas class="preview-canvas" id="canvas-5" data-engine="5"></canvas>
+          <div class="stage-top-badges">
+            <span class="badge-index">#05</span>
+            <span class="badge-fps">60 FPS LIVE</span>
+          </div>
+          <button type="button" class="stage-expand-btn" data-action="preview" data-id="5" aria-label="Fullscreen Preview Interactive Aurora Borealis Sky">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 3 21 3 21 9" />
+              <polyline points="9 21 3 21 3 15" />
+              <line x1="21" y1="3" x2="14" y2="10" />
+              <line x1="3" y1="21" x2="10" y2="14" />
+            </svg>
+          </button>
+        </div>
+        <div class="card-deck">
+          <div class="deck-meta-row">
+            <span class="deck-number">#05</span>
+            <span class="deck-category">BIOLUME &amp; NATURE</span>
+            <span class="deck-res-tag">1080×2400 4K</span>
+          </div>
+          <h2 class="deck-title">Interactive Aurora Borealis Sky</h2>
+          <p class="deck-desc">Majestic emerald, teal, and violet northern light curtains undulating above a twinkling starry horizon.</p>
+          <div class="deck-actions">
+            <button type="button" class="btn-action btn-preview" data-action="preview" data-id="5">
+              <span>Full Preview</span>
+            </button>
+            <button type="button" class="btn-action btn-video" data-action="record-video" data-id="5">
+              <span>Save Live Video (Gallery)</span>
+            </button>
+            <button type="button" class="btn-action btn-png" data-action="save-png" data-id="5">
+              <span>Save 4K PNG (Gallery)</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD #06 -->
+      <article class="wallpaper-card" data-id="6" data-category="nature" data-title="Abyssal Bioluminescent Jellyfish">
+        <div class="card-stage">
+          <canvas class="preview-canvas" id="canvas-6" data-engine="6"></canvas>
+          <div class="stage-top-badges">
+            <span class="badge-index">#06</span>
+            <span class="badge-fps">60 FPS LIVE</span>
+          </div>
+          <button type="button" class="stage-expand-btn" data-action="preview" data-id="6" aria-label="Fullscreen Preview Abyssal Bioluminescent Jellyfish">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 3 21 3 21 9" />
+              <polyline points="9 21 3 21 3 15" />
+              <line x1="21" y1="3" x2="14" y2="10" />
+              <line x1="3" y1="21" x2="10" y2="14" />
+            </svg>
+          </button>
+        </div>
+        <div class="card-deck">
+          <div class="deck-meta-row">
+            <span class="deck-number">#06</span>
+            <span class="deck-category">BIOLUME &amp; NATURE</span>
+            <span class="deck-res-tag">1080×2400 4K</span>
+          </div>
+          <h2 class="deck-title">Abyssal Bioluminescent Jellyfish</h2>
+          <p class="deck-desc">Deep ocean darkness illuminated by translucent glowing neon-blue jellyfish tentacles and floating light spores.</p>
+          <div class="deck-actions">
+            <button type="button" class="btn-action btn-preview" data-action="preview" data-id="6">
+              <span>Full Preview</span>
+            </button>
+            <button type="button" class="btn-action btn-video" data-action="record-video" data-id="6">
+              <span>Save Live Video (Gallery)</span>
+            </button>
+            <button type="button" class="btn-action btn-png" data-action="save-png" data-id="6">
+              <span>Save 4K PNG (Gallery)</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD #07 -->
+      <article class="wallpaper-card" data-id="7" data-category="sacred" data-title="Sacred Royal Sri-Yantra Mandala">
+        <div class="card-stage">
+          <canvas class="preview-canvas" id="canvas-7" data-engine="7"></canvas>
+          <div class="stage-top-badges">
+            <span class="badge-index">#07</span>
+            <span class="badge-fps">60 FPS LIVE</span>
+          </div>
+          <button type="button" class="stage-expand-btn" data-action="preview" data-id="7" aria-label="Fullscreen Preview Sacred Royal Sri-Yantra Mandala">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 3 21 3 21 9" />
+              <polyline points="9 21 3 21 3 15" />
+              <line x1="21" y1="3" x2="14" y2="10" />
+              <line x1="3" y1="21" x2="10" y2="14" />
+            </svg>
+          </button>
+        </div>
+        <div class="card-deck">
+          <div class="deck-meta-row">
+            <span class="deck-number">#07</span>
+            <span class="deck-category">SACRED &amp; QUANTUM</span>
+            <span class="deck-res-tag">1080×2400 4K</span>
+          </div>
+          <h2 class="deck-title">Sacred Royal Sri-Yantra Mandala</h2>
+          <p class="deck-desc">Intricate 3D rotating golden and cyan sacred geometry rings that pulse and bloom with harmonic light waves.</p>
+          <div class="deck-actions">
+            <button type="button" class="btn-action btn-preview" data-action="preview" data-id="7">
+              <span>Full Preview</span>
+            </button>
+            <button type="button" class="btn-action btn-video" data-action="record-video" data-id="7">
+              <span>Save Live Video (Gallery)</span>
+            </button>
+            <button type="button" class="btn-action btn-png" data-action="save-png" data-id="7">
+              <span>Save 4K PNG (Gallery)</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD #08 -->
+      <article class="wallpaper-card" data-id="8" data-category="luxury" data-title="Zero-Gravity Magnetic Ferrofluid">
+        <div class="card-stage">
+          <canvas class="preview-canvas" id="canvas-8" data-engine="8"></canvas>
+          <div class="stage-top-badges">
+            <span class="badge-index">#08</span>
+            <span class="badge-fps">60 FPS LIVE</span>
+          </div>
+          <button type="button" class="stage-expand-btn" data-action="preview" data-id="8" aria-label="Fullscreen Preview Zero-Gravity Magnetic Ferrofluid">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 3 21 3 21 9" />
+              <polyline points="9 21 3 21 3 15" />
+              <line x1="21" y1="3" x2="14" y2="10" />
+              <line x1="3" y1="21" x2="10" y2="14" />
+            </svg>
+          </button>
+        </div>
+        <div class="card-deck">
+          <div class="deck-meta-row">
+            <span class="deck-number">#08</span>
+            <span class="deck-category">24K GOLD &amp; LUXURY</span>
+            <span class="deck-res-tag">1080×2400 4K</span>
+          </div>
+          <h2 class="deck-title">Zero-Gravity Magnetic Ferrofluid</h2>
+          <p class="deck-desc">Glossy liquid-metal chrome spheres that morph, merge, and form dynamic spikes in a neon magnetic field.</p>
+          <div class="deck-actions">
+            <button type="button" class="btn-action btn-preview" data-action="preview" data-id="8">
+              <span>Full Preview</span>
+            </button>
+            <button type="button" class="btn-action btn-video" data-action="record-video" data-id="8">
+              <span>Save Live Video (Gallery)</span>
+            </button>
+            <button type="button" class="btn-action btn-png" data-action="save-png" data-id="8">
+              <span>Save 4K PNG (Gallery)</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD #09 -->
+      <article class="wallpaper-card" data-id="9" data-category="cyber" data-title="Emerald Cybernetic Matrix Rain 3D">
+        <div class="card-stage">
+          <canvas class="preview-canvas" id="canvas-9" data-engine="9"></canvas>
+          <div class="stage-top-badges">
+            <span class="badge-index">#09</span>
+            <span class="badge-fps">60 FPS LIVE</span>
+          </div>
+          <button type="button" class="stage-expand-btn" data-action="preview" data-id="9" aria-label="Fullscreen Preview Emerald Cybernetic Matrix Rain 3D">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 3 21 3 21 9" />
+              <polyline points="9 21 3 21 3 15" />
+              <line x1="21" y1="3" x2="14" y2="10" />
+              <line x1="3" y1="21" x2="10" y2="14" />
+            </svg>
+          </button>
+        </div>
+        <div class="card-deck">
+          <div class="deck-meta-row">
+            <span class="deck-number">#09</span>
+            <span class="deck-category">CYBERPUNK &amp; NEON</span>
+            <span class="deck-res-tag">1080×2400 4K</span>
+          </div>
+          <h2 class="deck-title">Emerald Cybernetic Matrix Rain 3D</h2>
+          <p class="deck-desc">Multi-depth glowing green digital glyph rain with bright white leading droplets and depth-of-field blur.</p>
+          <div class="deck-actions">
+            <button type="button" class="btn-action btn-preview" data-action="preview" data-id="9">
+              <span>Full Preview</span>
+            </button>
+            <button type="button" class="btn-action btn-video" data-action="record-video" data-id="9">
+              <span>Save Live Video (Gallery)</span>
+            </button>
+            <button type="button" class="btn-action btn-png" data-action="save-png" data-id="9">
+              <span>Save 4K PNG (Gallery)</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD #10 -->
+      <article class="wallpaper-card" data-id="10" data-category="nature" data-title="Crimson Magma Tectonic Core">
+        <div class="card-stage">
+          <canvas class="preview-canvas" id="canvas-10" data-engine="10"></canvas>
+          <div class="stage-top-badges">
+            <span class="badge-index">#10</span>
+            <span class="badge-fps">60 FPS LIVE</span>
+          </div>
+          <button type="button" class="stage-expand-btn" data-action="preview" data-id="10" aria-label="Fullscreen Preview Crimson Magma Tectonic Core">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 3 21 3 21 9" />
+              <polyline points="9 21 3 21 3 15" />
+              <line x1="21" y1="3" x2="14" y2="10" />
+              <line x1="3" y1="21" x2="10" y2="14" />
+            </svg>
+          </button>
+        </div>
+        <div class="card-deck">
+          <div class="deck-meta-row">
+            <span class="deck-number">#10</span>
+            <span class="deck-category">BIOLUME &amp; NATURE</span>
+            <span class="deck-res-tag">1080×2400 4K</span>
+          </div>
+          <h2 class="deck-title">Crimson Magma Tectonic Core</h2>
+          <p class="deck-desc">Cracked dark volcanic obsidian plates revealing surging, glowing molten lava rivers and rising embers.</p>
+          <div class="deck-actions">
+            <button type="button" class="btn-action btn-preview" data-action="preview" data-id="10">
+              <span>Full Preview</span>
+            </button>
+            <button type="button" class="btn-action btn-video" data-action="record-video" data-id="10">
+              <span>Save Live Video (Gallery)</span>
+            </button>
+            <button type="button" class="btn-action btn-png" data-action="save-png" data-id="10">
+              <span>Save 4K PNG (Gallery)</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD #11 -->
+      <article class="wallpaper-card" data-id="11" data-category="luxury" data-title="Diamond Prism Rainbow Caustics">
+        <div class="card-stage">
+          <canvas class="preview-canvas" id="canvas-11" data-engine="11"></canvas>
+          <div class="stage-top-badges">
+            <span class="badge-index">#11</span>
+            <span class="badge-fps">60 FPS LIVE</span>
+          </div>
+          <button type="button" class="stage-expand-btn" data-action="preview" data-id="11" aria-label="Fullscreen Preview Diamond Prism Rainbow Caustics">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 3 21 3 21 9" />
+              <polyline points="9 21 3 21 3 15" />
+              <line x1="21" y1="3" x2="14" y2="10" />
+              <line x1="3" y1="21" x2="10" y2="14" />
+            </svg>
+          </button>
+        </div>
+        <div class="card-deck">
+          <div class="deck-meta-row">
+            <span class="deck-number">#11</span>
+            <span class="deck-category">24K GOLD &amp; LUXURY</span>
+            <span class="deck-res-tag">1080×2400 4K</span>
+          </div>
+          <h2 class="deck-title">Diamond Prism Rainbow Caustics</h2>
+          <p class="deck-desc">Faceted crystal light refraction projecting shimmering rainbow caustic waves across dark satin glass.</p>
+          <div class="deck-actions">
+            <button type="button" class="btn-action btn-preview" data-action="preview" data-id="11">
+              <span>Full Preview</span>
+            </button>
+            <button type="button" class="btn-action btn-video" data-action="record-video" data-id="11">
+              <span>Save Live Video (Gallery)</span>
+            </button>
+            <button type="button" class="btn-action btn-png" data-action="save-png" data-id="11">
+              <span>Save 4K PNG (Gallery)</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD #12 -->
+      <article class="wallpaper-card" data-id="12" data-category="sacred" data-title="Quantum Plasma Arc Reactor">
+        <div class="card-stage">
+          <canvas class="preview-canvas" id="canvas-12" data-engine="12"></canvas>
+          <div class="stage-top-badges">
+            <span class="badge-index">#12</span>
+            <span class="badge-fps">60 FPS LIVE</span>
+          </div>
+          <button type="button" class="stage-expand-btn" data-action="preview" data-id="12" aria-label="Fullscreen Preview Quantum Plasma Arc Reactor">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 3 21 3 21 9" />
+              <polyline points="9 21 3 21 3 15" />
+              <line x1="21" y1="3" x2="14" y2="10" />
+              <line x1="3" y1="21" x2="10" y2="14" />
+            </svg>
+          </button>
+        </div>
+        <div class="card-deck">
+          <div class="deck-meta-row">
+            <span class="deck-number">#12</span>
+            <span class="deck-category">SACRED &amp; QUANTUM</span>
+            <span class="deck-res-tag">1080×2400 4K</span>
+          </div>
+          <h2 class="deck-title">Quantum Plasma Arc Reactor</h2>
+          <p class="deck-desc">High-voltage cyan and electric-violet lightning arcs dancing inside a futuristic containment ring.</p>
+          <div class="deck-actions">
+            <button type="button" class="btn-action btn-preview" data-action="preview" data-id="12">
+              <span>Full Preview</span>
+            </button>
+            <button type="button" class="btn-action btn-video" data-action="record-video" data-id="12">
+              <span>Save Live Video (Gallery)</span>
+            </button>
+            <button type="button" class="btn-action btn-png" data-action="save-png" data-id="12">
+              <span>Save 4K PNG (Gallery)</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD #13 -->
+      <article class="wallpaper-card" data-id="13" data-category="cyber" data-title="Synthwave 1984 Retro Horizon">
+        <div class="card-stage">
+          <canvas class="preview-canvas" id="canvas-13" data-engine="13"></canvas>
+          <div class="stage-top-badges">
+            <span class="badge-index">#13</span>
+            <span class="badge-fps">60 FPS LIVE</span>
+          </div>
+          <button type="button" class="stage-expand-btn" data-action="preview" data-id="13" aria-label="Fullscreen Preview Synthwave 1984 Retro Horizon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 3 21 3 21 9" />
+              <polyline points="9 21 3 21 3 15" />
+              <line x1="21" y1="3" x2="14" y2="10" />
+              <line x1="3" y1="21" x2="10" y2="14" />
+            </svg>
+          </button>
+        </div>
+        <div class="card-deck">
+          <div class="deck-meta-row">
+            <span class="deck-number">#13</span>
+            <span class="deck-category">CYBERPUNK &amp; NEON</span>
+            <span class="deck-res-tag">1080×2400 4K</span>
+          </div>
+          <h2 class="deck-title">Synthwave 1984 Retro Horizon</h2>
+          <p class="deck-desc">Infinite glowing neon perspective grid scrolling toward a segmented sunset and synth starfield.</p>
+          <div class="deck-actions">
+            <button type="button" class="btn-action btn-preview" data-action="preview" data-id="13">
+              <span>Full Preview</span>
+            </button>
+            <button type="button" class="btn-action btn-video" data-action="record-video" data-id="13">
+              <span>Save Live Video (Gallery)</span>
+            </button>
+            <button type="button" class="btn-action btn-png" data-action="save-png" data-id="13">
+              <span>Save 4K PNG (Gallery)</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD #14 -->
+      <article class="wallpaper-card" data-id="14" data-category="luxury" data-title="Golden Phoenix Fire Ascent">
+        <div class="card-stage">
+          <canvas class="preview-canvas" id="canvas-14" data-engine="14"></canvas>
+          <div class="stage-top-badges">
+            <span class="badge-index">#14</span>
+            <span class="badge-fps">60 FPS LIVE</span>
+          </div>
+          <button type="button" class="stage-expand-btn" data-action="preview" data-id="14" aria-label="Fullscreen Preview Golden Phoenix Fire Ascent">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 3 21 3 21 9" />
+              <polyline points="9 21 3 21 3 15" />
+              <line x1="21" y1="3" x2="14" y2="10" />
+              <line x1="3" y1="21" x2="10" y2="14" />
+            </svg>
+          </button>
+        </div>
+        <div class="card-deck">
+          <div class="deck-meta-row">
+            <span class="deck-number">#14</span>
+            <span class="deck-category">24K GOLD &amp; LUXURY</span>
+            <span class="deck-res-tag">1080×2400 4K</span>
+          </div>
+          <h2 class="deck-title">Golden Phoenix Fire Ascent</h2>
+          <p class="deck-desc">Thousands of luminous golden-orange fire particles rising in swirling wing-like vortexes.</p>
+          <div class="deck-actions">
+            <button type="button" class="btn-action btn-preview" data-action="preview" data-id="14">
+              <span>Full Preview</span>
+            </button>
+            <button type="button" class="btn-action btn-video" data-action="record-video" data-id="14">
+              <span>Save Live Video (Gallery)</span>
+            </button>
+            <button type="button" class="btn-action btn-png" data-action="save-png" data-id="14">
+              <span>Save 4K PNG (Gallery)</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD #15 -->
+      <article class="wallpaper-card" data-id="15" data-category="cyber" data-title="Iridescent Holographic Liquid Foil">
+        <div class="card-stage">
+          <canvas class="preview-canvas" id="canvas-15" data-engine="15"></canvas>
+          <div class="stage-top-badges">
+            <span class="badge-index">#15</span>
+            <span class="badge-fps">60 FPS LIVE</span>
+          </div>
+          <button type="button" class="stage-expand-btn" data-action="preview" data-id="15" aria-label="Fullscreen Preview Iridescent Holographic Liquid Foil">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 3 21 3 21 9" />
+              <polyline points="9 21 3 21 3 15" />
+              <line x1="21" y1="3" x2="14" y2="10" />
+              <line x1="3" y1="21" x2="10" y2="14" />
+            </svg>
+          </button>
+        </div>
+        <div class="card-deck">
+          <div class="deck-meta-row">
+            <span class="deck-number">#15</span>
+            <span class="deck-category">CYBERPUNK &amp; NEON</span>
+            <span class="deck-res-tag">1080×2400 4K</span>
+          </div>
+          <h2 class="deck-title">Iridescent Holographic Liquid Foil</h2>
+          <p class="deck-desc">Shifting pearl, cyan, magenta, and ultraviolet liquid silk folds reacting smoothly to touch.</p>
+          <div class="deck-actions">
+            <button type="button" class="btn-action btn-preview" data-action="preview" data-id="15">
+              <span>Full Preview</span>
+            </button>
+            <button type="button" class="btn-action btn-video" data-action="record-video" data-id="15">
+              <span>Save Live Video (Gallery)</span>
+            </button>
+            <button type="button" class="btn-action btn-png" data-action="save-png" data-id="15">
+              <span>Save 4K PNG (Gallery)</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD #16 -->
+      <article class="wallpaper-card" data-id="16" data-category="cosmic" data-title="Galactic Milky Way Hyper-Drive">
+        <div class="card-stage">
+          <canvas class="preview-canvas" id="canvas-16" data-engine="16"></canvas>
+          <div class="stage-top-badges">
+            <span class="badge-index">#16</span>
+            <span class="badge-fps">60 FPS LIVE</span>
+          </div>
+          <button type="button" class="stage-expand-btn" data-action="preview" data-id="16" aria-label="Fullscreen Preview Galactic Milky Way Hyper-Drive">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 3 21 3 21 9" />
+              <polyline points="9 21 3 21 3 15" />
+              <line x1="21" y1="3" x2="14" y2="10" />
+              <line x1="3" y1="21" x2="10" y2="14" />
+            </svg>
+          </button>
+        </div>
+        <div class="card-deck">
+          <div class="deck-meta-row">
+            <span class="deck-number">#16</span>
+            <span class="deck-category">COSMIC &amp; SPACE</span>
+            <span class="deck-res-tag">1080×2400 4K</span>
+          </div>
+          <h2 class="deck-title">Galactic Milky Way Hyper-Drive</h2>
+          <p class="deck-desc">Warp-speed 3D starfield streaking radially from the center with chromatic aberration light trails.</p>
+          <div class="deck-actions">
+            <button type="button" class="btn-action btn-preview" data-action="preview" data-id="16">
+              <span>Full Preview</span>
+            </button>
+            <button type="button" class="btn-action btn-video" data-action="record-video" data-id="16">
+              <span>Save Live Video (Gallery)</span>
+            </button>
+            <button type="button" class="btn-action btn-png" data-action="save-png" data-id="16">
+              <span>Save 4K PNG (Gallery)</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD #17 -->
+      <article class="wallpaper-card" data-id="17" data-category="nature" data-title="Zen Koi Pond &amp; Lotus Ripples">
+        <div class="card-stage">
+          <canvas class="preview-canvas" id="canvas-17" data-engine="17"></canvas>
+          <div class="stage-top-badges">
+            <span class="badge-index">#17</span>
+            <span class="badge-fps">60 FPS LIVE</span>
+          </div>
+          <button type="button" class="stage-expand-btn" data-action="preview" data-id="17" aria-label="Fullscreen Preview Zen Koi Pond &amp; Lotus Ripples">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 3 21 3 21 9" />
+              <polyline points="9 21 3 21 3 15" />
+              <line x1="21" y1="3" x2="14" y2="10" />
+              <line x1="3" y1="21" x2="10" y2="14" />
+            </svg>
+          </button>
+        </div>
+        <div class="card-deck">
+          <div class="deck-meta-row">
+            <span class="deck-number">#17</span>
+            <span class="deck-category">BIOLUME &amp; NATURE</span>
+            <span class="deck-res-tag">1080×2400 4K</span>
+          </div>
+          <h2 class="deck-title">Zen Koi Pond &amp; Lotus Ripples</h2>
+          <p class="deck-desc">Tranquil dark emerald water with glowing golden light trails and interactive concentric water ripples on touch.</p>
+          <div class="deck-actions">
+            <button type="button" class="btn-action btn-preview" data-action="preview" data-id="17">
+              <span>Full Preview</span>
+            </button>
+            <button type="button" class="btn-action btn-video" data-action="record-video" data-id="17">
+              <span>Save Live Video (Gallery)</span>
+            </button>
+            <button type="button" class="btn-action btn-png" data-action="save-png" data-id="17">
+              <span>Save 4K PNG (Gallery)</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD #18 -->
+      <article class="wallpaper-card" data-id="18" data-category="luxury" data-title="Mechanical Tourbillon Luxury Gears">
+        <div class="card-stage">
+          <canvas class="preview-canvas" id="canvas-18" data-engine="18"></canvas>
+          <div class="stage-top-badges">
+            <span class="badge-index">#18</span>
+            <span class="badge-fps">60 FPS LIVE</span>
+          </div>
+          <button type="button" class="stage-expand-btn" data-action="preview" data-id="18" aria-label="Fullscreen Preview Mechanical Tourbillon Luxury Gears">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 3 21 3 21 9" />
+              <polyline points="9 21 3 21 3 15" />
+              <line x1="21" y1="3" x2="14" y2="10" />
+              <line x1="3" y1="21" x2="10" y2="14" />
+            </svg>
+          </button>
+        </div>
+        <div class="card-deck">
+          <div class="deck-meta-row">
+            <span class="deck-number">#18</span>
+            <span class="deck-category">24K GOLD &amp; LUXURY</span>
+            <span class="deck-res-tag">1080×2400 4K</span>
+          </div>
+          <h2 class="deck-title">Mechanical Tourbillon Luxury Gears</h2>
+          <p class="deck-desc">Exposed Swiss horology golden and rhodium gears rotating in synchronized concentric harmony.</p>
+          <div class="deck-actions">
+            <button type="button" class="btn-action btn-preview" data-action="preview" data-id="18">
+              <span>Full Preview</span>
+            </button>
+            <button type="button" class="btn-action btn-video" data-action="record-video" data-id="18">
+              <span>Save Live Video (Gallery)</span>
+            </button>
+            <button type="button" class="btn-action btn-png" data-action="save-png" data-id="18">
+              <span>Save 4K PNG (Gallery)</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD #19 -->
+      <article class="wallpaper-card" data-id="19" data-category="nature" data-title="Thunderstorm Supercell Lightning">
+        <div class="card-stage">
+          <canvas class="preview-canvas" id="canvas-19" data-engine="19"></canvas>
+          <div class="stage-top-badges">
+            <span class="badge-index">#19</span>
+            <span class="badge-fps">60 FPS LIVE</span>
+          </div>
+          <button type="button" class="stage-expand-btn" data-action="preview" data-id="19" aria-label="Fullscreen Preview Thunderstorm Supercell Lightning">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 3 21 3 21 9" />
+              <polyline points="9 21 3 21 3 15" />
+              <line x1="21" y1="3" x2="14" y2="10" />
+              <line x1="3" y1="21" x2="10" y2="14" />
+            </svg>
+          </button>
+        </div>
+        <div class="card-deck">
+          <div class="deck-meta-row">
+            <span class="deck-number">#19</span>
+            <span class="deck-category">BIOLUME &amp; NATURE</span>
+            <span class="deck-res-tag">1080×2400 4K</span>
+          </div>
+          <h2 class="deck-title">Thunderstorm Supercell Lightning</h2>
+          <p class="deck-desc">Dramatic rolling dark storm clouds illuminated by procedural branching lightning bolts and rain.</p>
+          <div class="deck-actions">
+            <button type="button" class="btn-action btn-preview" data-action="preview" data-id="19">
+              <span>Full Preview</span>
+            </button>
+            <button type="button" class="btn-action btn-video" data-action="record-video" data-id="19">
+              <span>Save Live Video (Gallery)</span>
+            </button>
+            <button type="button" class="btn-action btn-png" data-action="save-png" data-id="19">
+              <span>Save 4K PNG (Gallery)</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD #20 -->
+      <article class="wallpaper-card" data-id="20" data-category="sacred" data-title="Neon DNA Helix Bio-Core">
+        <div class="card-stage">
+          <canvas class="preview-canvas" id="canvas-20" data-engine="20"></canvas>
+          <div class="stage-top-badges">
+            <span class="badge-index">#20</span>
+            <span class="badge-fps">60 FPS LIVE</span>
+          </div>
+          <button type="button" class="stage-expand-btn" data-action="preview" data-id="20" aria-label="Fullscreen Preview Neon DNA Helix Bio-Core">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 3 21 3 21 9" />
+              <polyline points="9 21 3 21 3 15" />
+              <line x1="21" y1="3" x2="14" y2="10" />
+              <line x1="3" y1="21" x2="10" y2="14" />
+            </svg>
+          </button>
+        </div>
+        <div class="card-deck">
+          <div class="deck-meta-row">
+            <span class="deck-number">#20</span>
+            <span class="deck-category">SACRED &amp; QUANTUM</span>
+            <span class="deck-res-tag">1080×2400 4K</span>
+          </div>
+          <h2 class="deck-title">Neon DNA Helix Bio-Core</h2>
+          <p class="deck-desc">Rotating 3D double-helix strand made of glowing cyan and ruby laser particles.</p>
+          <div class="deck-actions">
+            <button type="button" class="btn-action btn-preview" data-action="preview" data-id="20">
+              <span>Full Preview</span>
+            </button>
+            <button type="button" class="btn-action btn-video" data-action="record-video" data-id="20">
+              <span>Save Live Video (Gallery)</span>
+            </button>
+            <button type="button" class="btn-action btn-png" data-action="save-png" data-id="20">
+              <span>Save 4K PNG (Gallery)</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD #21 -->
+      <article class="wallpaper-card" data-id="21" data-category="cosmic" data-title="Solar Flare Coronal Mass Ejection">
+        <div class="card-stage">
+          <canvas class="preview-canvas" id="canvas-21" data-engine="21"></canvas>
+          <div class="stage-top-badges">
+            <span class="badge-index">#21</span>
+            <span class="badge-fps">60 FPS LIVE</span>
+          </div>
+          <button type="button" class="stage-expand-btn" data-action="preview" data-id="21" aria-label="Fullscreen Preview Solar Flare Coronal Mass Ejection">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 3 21 3 21 9" />
+              <polyline points="9 21 3 21 3 15" />
+              <line x1="21" y1="3" x2="14" y2="10" />
+              <line x1="3" y1="21" x2="10" y2="14" />
+            </svg>
+          </button>
+        </div>
+        <div class="card-deck">
+          <div class="deck-meta-row">
+            <span class="deck-number">#21</span>
+            <span class="deck-category">COSMIC &amp; SPACE</span>
+            <span class="deck-res-tag">1080×2400 4K</span>
+          </div>
+          <h2 class="deck-title">Solar Flare Coronal Mass Ejection</h2>
+          <p class="deck-desc">Blazing sun surface with erupting magnetic loops of fiery plasma and golden corona rays.</p>
+          <div class="deck-actions">
+            <button type="button" class="btn-action btn-preview" data-action="preview" data-id="21">
+              <span>Full Preview</span>
+            </button>
+            <button type="button" class="btn-action btn-video" data-action="record-video" data-id="21">
+              <span>Save Live Video (Gallery)</span>
+            </button>
+            <button type="button" class="btn-action btn-png" data-action="save-png" data-id="21">
+              <span>Save 4K PNG (Gallery)</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD #22 -->
+      <article class="wallpaper-card" data-id="22" data-category="nature" data-title="Crystal Frost &amp; Ice Fireflies">
+        <div class="card-stage">
+          <canvas class="preview-canvas" id="canvas-22" data-engine="22"></canvas>
+          <div class="stage-top-badges">
+            <span class="badge-index">#22</span>
+            <span class="badge-fps">60 FPS LIVE</span>
+          </div>
+          <button type="button" class="stage-expand-btn" data-action="preview" data-id="22" aria-label="Fullscreen Preview Crystal Frost &amp; Ice Fireflies">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 3 21 3 21 9" />
+              <polyline points="9 21 3 21 3 15" />
+              <line x1="21" y1="3" x2="14" y2="10" />
+              <line x1="3" y1="21" x2="10" y2="14" />
+            </svg>
+          </button>
+        </div>
+        <div class="card-deck">
+          <div class="deck-meta-row">
+            <span class="deck-number">#22</span>
+            <span class="deck-category">BIOLUME &amp; NATURE</span>
+            <span class="deck-res-tag">1080×2400 4K</span>
+          </div>
+          <h2 class="deck-title">Crystal Frost &amp; Ice Fireflies</h2>
+          <p class="deck-desc">Deep midnight blue winter glass with growing fractal ice crystals and drifting warm golden fireflies.</p>
+          <div class="deck-actions">
+            <button type="button" class="btn-action btn-preview" data-action="preview" data-id="22">
+              <span>Full Preview</span>
+            </button>
+            <button type="button" class="btn-action btn-video" data-action="record-video" data-id="22">
+              <span>Save Live Video (Gallery)</span>
+            </button>
+            <button type="button" class="btn-action btn-png" data-action="save-png" data-id="22">
+              <span>Save 4K PNG (Gallery)</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD #23 -->
+      <article class="wallpaper-card" data-id="23" data-category="cyber" data-title="Sonic RGB Equalizer Spectrum Wave">
+        <div class="card-stage">
+          <canvas class="preview-canvas" id="canvas-23" data-engine="23"></canvas>
+          <div class="stage-top-badges">
+            <span class="badge-index">#23</span>
+            <span class="badge-fps">60 FPS LIVE</span>
+          </div>
+          <button type="button" class="stage-expand-btn" data-action="preview" data-id="23" aria-label="Fullscreen Preview Sonic RGB Equalizer Spectrum Wave">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 3 21 3 21 9" />
+              <polyline points="9 21 3 21 3 15" />
+              <line x1="21" y1="3" x2="14" y2="10" />
+              <line x1="3" y1="21" x2="10" y2="14" />
+            </svg>
+          </button>
+        </div>
+        <div class="card-deck">
+          <div class="deck-meta-row">
+            <span class="deck-number">#23</span>
+            <span class="deck-category">CYBERPUNK &amp; NEON</span>
+            <span class="deck-res-tag">1080×2400 4K</span>
+          </div>
+          <h2 class="deck-title">Sonic RGB Equalizer Spectrum Wave</h2>
+          <p class="deck-desc">64 mirrored 3D neon frequency bars and sine waves pulsing in a futuristic studio chamber.</p>
+          <div class="deck-actions">
+            <button type="button" class="btn-action btn-preview" data-action="preview" data-id="23">
+              <span>Full Preview</span>
+            </button>
+            <button type="button" class="btn-action btn-video" data-action="record-video" data-id="23">
+              <span>Save Live Video (Gallery)</span>
+            </button>
+            <button type="button" class="btn-action btn-png" data-action="save-png" data-id="23">
+              <span>Save 4K PNG (Gallery)</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD #24 -->
+      <article class="wallpaper-card" data-id="24" data-category="luxury" data-title="Obsidian &amp; Rose-Gold Marble Waves">
+        <div class="card-stage">
+          <canvas class="preview-canvas" id="canvas-24" data-engine="24"></canvas>
+          <div class="stage-top-badges">
+            <span class="badge-index">#24</span>
+            <span class="badge-fps">60 FPS LIVE</span>
+          </div>
+          <button type="button" class="stage-expand-btn" data-action="preview" data-id="24" aria-label="Fullscreen Preview Obsidian &amp; Rose-Gold Marble Waves">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 3 21 3 21 9" />
+              <polyline points="9 21 3 21 3 15" />
+              <line x1="21" y1="3" x2="14" y2="10" />
+              <line x1="3" y1="21" x2="10" y2="14" />
+            </svg>
+          </button>
+        </div>
+        <div class="card-deck">
+          <div class="deck-meta-row">
+            <span class="deck-number">#24</span>
+            <span class="deck-category">24K GOLD &amp; LUXURY</span>
+            <span class="deck-res-tag">1080×2400 4K</span>
+          </div>
+          <h2 class="deck-title">Obsidian &amp; Rose-Gold Marble Waves</h2>
+          <p class="deck-desc">Swirling veins of metallic rose gold, pearl white, and deep onyx flowing in organic fluid motion.</p>
+          <div class="deck-actions">
+            <button type="button" class="btn-action btn-preview" data-action="preview" data-id="24">
+              <span>Full Preview</span>
+            </button>
+            <button type="button" class="btn-action btn-video" data-action="record-video" data-id="24">
+              <span>Save Live Video (Gallery)</span>
+            </button>
+            <button type="button" class="btn-action btn-png" data-action="save-png" data-id="24">
+              <span>Save 4K PNG (Gallery)</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD #25 -->
+      <article class="wallpaper-card" data-id="25" data-category="sacred" data-title="Astral Chakra Energy Portal">
+        <div class="card-stage">
+          <canvas class="preview-canvas" id="canvas-25" data-engine="25"></canvas>
+          <div class="stage-top-badges">
+            <span class="badge-index">#25</span>
+            <span class="badge-fps">60 FPS LIVE</span>
+          </div>
+          <button type="button" class="stage-expand-btn" data-action="preview" data-id="25" aria-label="Fullscreen Preview Astral Chakra Energy Portal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 3 21 3 21 9" />
+              <polyline points="9 21 3 21 3 15" />
+              <line x1="21" y1="3" x2="14" y2="10" />
+              <line x1="3" y1="21" x2="10" y2="14" />
+            </svg>
+          </button>
+        </div>
+        <div class="card-deck">
+          <div class="deck-meta-row">
+            <span class="deck-number">#25</span>
+            <span class="deck-category">SACRED &amp; QUANTUM</span>
+            <span class="deck-res-tag">1080×2400 4K</span>
+          </div>
+          <h2 class="deck-title">Astral Chakra Energy Portal</h2>
+          <p class="deck-desc">Seven concentric spinning dimensional energy rings radiating violet, indigo, cyan, emerald, gold, and crimson light.</p>
+          <div class="deck-actions">
+            <button type="button" class="btn-action btn-preview" data-action="preview" data-id="25">
+              <span>Full Preview</span>
+            </button>
+            <button type="button" class="btn-action btn-video" data-action="record-video" data-id="25">
+              <span>Save Live Video (Gallery)</span>
+            </button>
+            <button type="button" class="btn-action btn-png" data-action="save-png" data-id="25">
+              <span>Save 4K PNG (Gallery)</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+    </section>
+  </main>
+
+  <!-- STUDIO FOOTER -->
+  <footer class="studio-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">AETHER-4K // 25 LIVE WALLPAPER STUDIO &amp; GALLERY EXPORT ENGINE</div>
+      <div class="footer-sub">Pure Vanilla WebGL/Canvas Procedural Math • Zero Crop Native Mobile Resolution</div>
+    </div>
+  </footer>
+
+  <!-- INTERACTIVE FULLSCREEN EDGE-TO-EDGE LIVE PREVIEW MODAL -->
+  <div id="fullscreen-modal" class="fullscreen-modal" aria-hidden="true" role="dialog" aria-label="Fullscreen Live Wallpaper Preview">
+    <canvas id="fullscreen-canvas" class="fullscreen-canvas"></canvas>
+
+    <!-- OPTIONAL LOCK SCREEN & HOME SCREEN MOCKUP OVERLAY -->
+    <div id="phone-mockup-overlay" class="phone-mockup-overlay hidden" aria-hidden="true">
+      <div class="mockup-lock-clock">
+        <div id="mockup-time" class="mockup-time">09:41</div>
+        <div id="mockup-date" class="mockup-date">Saturday, November 28</div>
+      </div>
+      <div class="mockup-home-dock">
+        <div class="mockup-app-icon"></div>
+        <div class="mockup-app-icon"></div>
+        <div class="mockup-app-icon"></div>
+        <div class="mockup-app-icon"></div>
+      </div>
+    </div>
+
+    <!-- FULLSCREEN TOP BAR -->
+    <div class="fs-top-bar">
+      <div class="fs-title-pill">
+        <span id="fs-wallpaper-num" class="fs-num">#01</span>
+        <span id="fs-wallpaper-title" class="fs-name">Gargantua Interstellar Black Hole</span>
+      </div>
+      <button type="button" id="fs-close-btn" class="fs-icon-btn" aria-label="Close Fullscreen Preview">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- FULLSCREEN BOTTOM CONTROL DECK -->
+    <div class="fs-bottom-deck">
+      <div class="fs-nav-row">
+        <button type="button" id="fs-prev-btn" class="fs-pill-btn">Prev</button>
+        <button type="button" id="fs-toggle-overlay-btn" class="fs-pill-btn">Show Clock &amp; Icons Overlay</button>
+        <button type="button" id="fs-next-btn" class="fs-pill-btn">Next</button>
+      </div>
+      <div class="fs-export-row">
+        <button type="button" id="fs-record-video-btn" class="btn-action btn-video">
+          <span>Save Live Video (60FPS Loop)</span>
+        </button>
+        <button type="button" id="fs-save-png-btn" class="btn-action btn-png">
+          <span>Save 4K Ultra-HD (.PNG)</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIVE RECORDING & DIRECT-TO-GALLERY PROGRESS TOAST / MODAL -->
+  <div id="export-progress-modal" class="export-progress-modal hidden" aria-hidden="true" role="status">
+    <div class="export-card">
+      <div class="progress-ring-wrap">
+        <svg class="progress-ring" width="110" height="110" viewBox="0 0 110 110">
+          <circle class="progress-ring-bg" cx="55" cy="55" r="46" />
+          <circle id="progress-ring-fill" class="progress-ring-fill" cx="55" cy="55" r="46" />
+        </svg>
+        <div id="export-percent" class="export-percent">0%</div>
+      </div>
+      <div class="export-badge">ZERO-CROP DIRECT GALLERY ENGINE</div>
+      <h3 id="export-title" class="export-title">Rendering 60FPS Live Video Loop...</h3>
+      <p id="export-subtitle" class="export-subtitle">1080×2400 Native Fullscreen • 12 Mbps Ultra Bitrate • 0% UI Crop</p>
+      <button type="button" id="export-cancel-btn" class="export-cancel-btn">Cancel Export</button>
+    </div>
+  </div>
+
+  <!-- QUICK GALLERY SAVED NOTIFICATION TOAST -->
+  <div id="gallery-toast" class="gallery-toast hidden" role="alert">
+    <span class="toast-dot"></span>
+    <span id="gallery-toast-text">Saved directly to your Gallery / Downloads folder!</span>
+  </div>
+
+  <!-- DEDICATED OFFSCREEN HIGH-RESOLUTION ZERO-CROP EXPORT CANVAS -->
+  <canvas id="export-canvas" class="offscreen-export-canvas" width="1080" height="2400" aria-hidden="true"></canvas>
+
+  <script src="script.js"></script>
+</body>
+</html>
