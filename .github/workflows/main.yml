@@ -44,4 +44,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Nexora-Wallpaper-X-APK
-          path: android/app/build/outputs/apk/debug/app-debu
+          path: android/app/build/outputs/bundle/release
+
